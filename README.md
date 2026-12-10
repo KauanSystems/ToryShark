@@ -1,6 +1,6 @@
 <a id="home"></a>
 <p align="center">
-  <img src="assets/logo/TorysharkLogo.png" width="550" alt="ToryShark Logo.">
+  <img src="assets/logo/TorysharkLogo.png" width="500" alt="ToryShark Logo.">
 </p>
 
 <h1 align="center">
