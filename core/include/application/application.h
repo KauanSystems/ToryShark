@@ -1,17 +1,10 @@
 #pragma once
 
-#include <iostream>
-
-// Dispatch
-#include <vector>
-#include <string_view>
-#include <span>
-
 class application {
 public:
-    void run();
-
+    int run(int argc, char* argv[]);
+    
 private:
-    void msg();
+    int mainLoop();
 
 };

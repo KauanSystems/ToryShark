@@ -1,0 +1,6 @@
+#pragma once
+#include <string_view>
+
+inline constexpr std::string_view EMBEDDED_LOGO = R"LOGO_DELIM(
+@LOGO_CONTENT@
+)LOGO_DELIM";

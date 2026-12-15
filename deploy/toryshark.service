@@ -1,0 +1,14 @@
+[Unit]
+Description= ToryShark - A Alternative Version Control System.
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/toryshark
+Restart=on-failure
+RestartSec=3
+#User=root
+#Group=toryshark
+
+[Install]
+WantedBy=multi-user.target

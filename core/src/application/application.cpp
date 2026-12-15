@@ -1,9 +1,20 @@
 #include <application.h>
 
-void application::run() {
-    msg();
+#include <registry.h>
+#include <server.h>
+
+int application::run(int argc, char* argv[]) {
+    if (argc <= 1) {
+        mainLoop();
+        return 0;
+    }
+
+    return Program::Dispatch(argc, argv);
 }
 
-void application::msg() {
-    std::cout << "\n\t· ToryShark Testing...\n\n";
+int application::mainLoop() {
+    server s;
+    s.Service();
+
+    return 0;
 }
