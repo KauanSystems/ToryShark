@@ -31,6 +31,41 @@
 
 ## Project Structure:
 
+```text
+.
+│
+├── assets/
+│   ├── badges/
+│   └── logo/
+│
+├── cmake/
+│   └── config/
+│
+├── core
+│   ├── include
+│   │   ├── application/
+│   │   ├── registry/
+│   │   └── server/
+│   │
+│   └── src
+│       ├── application/
+│       ├── command/
+│       ├── registry/
+│       └── server/
+│
+├── deploy/
+│
+├── program/
+│   ├── include/
+│   └── src/
+│
+├── .gitignore
+├── CMakeLists.txt
+├── LICENSE
+├── Makefile
+└── README.md
+```
+
 <br><br><br><br>
 
 <a id="baseboard"></a>
