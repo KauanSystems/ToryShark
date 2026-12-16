@@ -7,14 +7,15 @@
 #include <server.h>
 
 void server::createStructure() {
-    const std::filesystem::path data_dir = "/var/lib/toryshark";
+    const std::filesystem::path base_dir = "/var/lib";
+    constexpr std::string_view program = PROJECT_NAME;
 
-    if (!std::filesystem::exists("/var/lib/toryshark/")) {
-        std::filesystem::create_directory("/var/lib/toryshark/");
-        std::filesystem::create_directory("/var/lib/toryshark/repos/");
-        std::filesystem::create_directory("/var/lib/toryshark/users/");
+    if (!std::filesystem::exists(base_dir / program)) {
+        std::filesystem::create_directory(base_dir / program);
+        std::filesystem::create_directory(base_dir / program / "repos");
+        std::filesystem::create_directory(base_dir / program / "users");
         
-        std::filesystem::path Path_Repo_File = "/var/lib/toryshark/meta.json";
+        std::filesystem::path Path_Repo_File = base_dir / program / "meta.json";
             
         std::ofstream Repo_File(Path_Repo_File);
         if (Repo_File.is_open()) {
@@ -35,7 +36,7 @@ void server::createStructure() {
             << " initialized successfully.\n\n";
 
 	} else {
-        std::string File_Path = "/var/lib/toryshark/";
+        std::string File_Path = base_dir / program;
 
         std::cout
             << "\nAlways Initialized "

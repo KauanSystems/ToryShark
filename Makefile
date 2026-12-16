@@ -1,8 +1,9 @@
-PROJECT_NAME ?= toryshark
-BUILD_DIR := build
-BINARY_DIR := cmake_files
-SYSTEMD_DIR  := /etc/systemd/system
-BIN_DIR      := /usr/local/bin
+PROJECT_NAME 	?= toryshark
+BUILD_DIR 		:= build
+BINARY_DIR 		:= cmake_files
+SYSTEMD_DIR  	:= /etc/systemd/system
+BIN_DIR      	:= /usr/local/bin
+REPO_DIR		:= /var/lib
 
 -include $(BUILD_DIR)/$(BINARY_DIR)/makefile.env
 
@@ -55,7 +56,8 @@ u uninstall:
 	sudo systemctl daemon-reload
 	-sudo systemctl reset-failed $(PROJECT_NAME).service 2>/dev/null || true
 
-	sudo rm -r  /var/lib/$(PROJECT_NAME)
+	sudo rm -r  $(REPO_DIR)/$(PROJECT_NAME)
+	make rm
 
 f find:
 	sudo find /usr/local /etc/systemd "$$HOME/.config/systemd" -name "*$(PROJECT_NAME)*" 2>/dev/null
