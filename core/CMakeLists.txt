@@ -6,6 +6,7 @@ add_library(${L_CORE} OBJECT # <---  Important.  --->
 	src/application/application.cpp
     src/registry/registry.cpp
     src/server/server.cpp
+    src/server/structure.cpp
 
     src/command/help.cpp
     src/command/version.cpp

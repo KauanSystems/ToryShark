@@ -55,6 +55,8 @@ u uninstall:
 	sudo systemctl daemon-reload
 	-sudo systemctl reset-failed $(PROJECT_NAME).service 2>/dev/null || true
 
+	sudo rm -r  /var/lib/$(PROJECT_NAME)
+
 f find:
 	sudo find /usr/local /etc/systemd "$$HOME/.config/systemd" -name "*$(PROJECT_NAME)*" 2>/dev/null
 

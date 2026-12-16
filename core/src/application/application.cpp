@@ -14,6 +14,7 @@ int application::run(int argc, char* argv[]) {
 
 int application::mainLoop() {
     server s;
+    s.createStructure();
     s.Service();
 
     return 0;
