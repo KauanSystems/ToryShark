@@ -19,7 +19,10 @@
 
 <div align="center">
 
+[Architecture](#architecture) ·
 [Project Structure](#project-structure) ·
+[Technologies Used](#technologies-used) ·
+[Roadmap](#roadmap) ·
 [Baseboard](#baseboard)
 
 </div> <br><br>
@@ -27,7 +30,19 @@
 > [!IMPORTANT]
 > ...
 
-<br><br><br><br><br><br>
+<br><br><br>
+
+## Architecture:
+
+<br> The project is divided into two main programs with clearly defined responsibilities: <br><br>
+
+### Server Program (ToryShark):
+A C++ application for Linux that listens for network connections, receives commands sent by the client, interprets the requests, and performs the corresponding operations within the server environment—such as creating repository directories. It establishes the foundation for receiving and dispatching network-based commands, providing a basis for future development toward storage and version control. <br><br>
+
+### Client Program (Asia):
+A C++ command-line application for Linux responsible for capturing user intent, formatting commands, and sending them to a remote server via an IP address. It acts as an interface for issuing commands—such as requests to create directories for repositories—without handling direct execution on the remote file system or the full logic for version control.
+
+<br><br><br>
 
 ## Project Structure:
 
@@ -66,7 +81,29 @@
 └── README.md
 ```
 
-<br><br><br><br>
+<br><br><br>
+
+## Technologies Used:
+
+- **Language:** C++.
+- **Operating System:** Linux.
+- **Networking:** POSIX Headers / IP-based communication.
+- **Command Architecture:** Function dispatch for command extensibility.
+- **Build System:** CMake and Makefile.
+
+<br><br><br>
+
+## Roadmap:
+
+### Phase 1: Infrastructure and Network Communication:
+
+- [x] Object-oriented base structure and build system using `CMake` / `Makefile`
+- [x] Function dispatch pattern for command routing
+- [x] Socket initialization and TCP/IP connection listening in a Linux environment
+- [x] Remote command reception and initial creation of repository directories
+- [ ] Authentication and access control via database for uploading and modifying files on the server side
+
+<br><br><br><br><br>
 
 <a id="baseboard"></a>
 <p align="center">
@@ -90,7 +127,10 @@
 <div align="center">
 
 [Home](#home) ·
-[Project Structure](#project-structure)
+[Architecture](#architecture) ·
+[Project Structure](#project-structure) ·
+[Technologies Used](#technologies-used) ·
+[Roadmap](#roadmap)
 
 </div> <br><br>
 
