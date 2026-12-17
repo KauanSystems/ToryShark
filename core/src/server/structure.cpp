@@ -1,15 +1,11 @@
 #include <cstring>
 #include <iostream>
-#include <filesystem>
 #include <fstream>
 
-#include <version.h>
 #include <server.h>
 
 void server::createStructure() {
-    const std::filesystem::path base_dir = "/var/lib";
-    constexpr std::string_view program = PROJECT_NAME;
-
+    
     if (!std::filesystem::exists(base_dir / program)) {
         std::filesystem::create_directory(base_dir / program);
         std::filesystem::create_directory(base_dir / program / "repos");
